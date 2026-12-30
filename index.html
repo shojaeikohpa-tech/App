@@ -1,0 +1,106 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arezoo Function"><meta name="theme-color" content="#2a1045">
+<title>Arezoo Function</title><link rel="apple-touch-icon" id="ai"><link rel="icon" id="fi">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1b0b2e;color:#f6effc;font:15px/1.8 Vazirmatn,Tahoma,sans-serif}
+main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 16px 40px}
+h1{font-size:34px;font-weight:900;margin:0}h1+p{margin:0 0 18px;color:#c9a7ee}
+details{background:#2c1548;border-radius:18px;padding:12px 16px;margin:10px 0}summary{font-weight:900;font-size:17px;cursor:pointer}
+label{display:block;margin-top:10px;font-size:13px;color:#d6bff0}
+input,select,textarea{width:100%;font:inherit;padding:9px 12px;border-radius:10px;border:1px solid #60408a;background:#1b0b2e;color:inherit}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+button{width:100%;font:inherit;font-weight:600;padding:11px;border:0;border-radius:12px;background:#b57bff;color:#1b0b2e;margin-top:12px}
+li button{width:auto;padding:0 10px;margin:0 8px}.box{border-right:4px solid #b57bff;padding-right:10px;margin-top:12px;white-space:pre-line}
+</style></head><body><main>
+<h1>Arezoo Function</h1><p>همراه تمرین و تغذیه‌ی تو، با مربی آرزو</p>
+
+<details open><summary>مشخصات من</summary>
+<label>نام و نام خانوادگی<input id="name"></label>
+<div class="g"><label>جنسیت<select id="sex"><option value="f">خانم</option><option value="m">آقا</option></select></label>
+<label>سن<input id="age" inputmode="numeric"></label><label>قد (سانتی‌متر)<input id="h" inputmode="decimal"></label><label>وزن (کیلو)<input id="w" inputmode="decimal"></label>
+<label>جلسه تمرین در هفته<input id="ses" inputmode="numeric"></label><label>هدف<select id="goal"><option value="-400">کاهش چربی</option><option value="0">تثبیت</option><option value="300">عضله‌سازی</option></select></label></div>
+<label>مکمل‌هایی که مصرف می‌کنی<input id="sup" placeholder="مثلاً وی، کراتین"></label>
+<label>بیماری، دارو، بارداری یا شیردهی<input id="med"></label></details>
+
+<details><summary>غذای امروز</summary>
+<label>وعده<select id="meal"><option>صبحانه</option><option>ناهار</option><option>شام</option><option>میان‌وعده</option></select></label><label>غذا<select id="food"></select></label><div class="g"><label>مقدار<input id="gr" inputmode="decimal"></label><label>واحد<select id="unit"></select></label></div><button id="add">اضافه کن</button>
+<label>غذا توی لیست نیست؟ اسم و مقدارش رو بنویس و عکسش رو همراه گزارش بفرست<textarea id="other"></textarea></label>
+<ul id="list"></ul></details>
+
+<details><summary>آب</summary><div class="g"><label>مقدار<input id="wa" inputmode="decimal"></label><label>واحد<select id="wu"><option value="0.25">لیوان</option><option value="1">لیتر</option></select></label></div><button id="addw">اضافه کردن آب</button><p id="wsum"></p><button id="clw">صفر کردن آب امروز</button></details>
+<details><summary>خواب مفید</summary><div class="g"><label>ساعت خوابیدن<input type="time" id="bed"></label><label>ساعت بیدار شدن<input type="time" id="wakeT"></label></div><label>چند دقیقه بین خواب بیدار بودی؟<input id="awake" inputmode="numeric"></label></details>
+
+<details open><summary>نتیجه‌ی امروز</summary><div class="box" id="res"></div>
+<button id="send">فرستادن گزارش در واتساپ مربی</button></details>
+
+<details><summary>برنامه‌ی غذایی و تمرینی تخصصی (پولی)</summary>
+<label>برنامه‌ی غذایی تخصصی<select id="diet"><option value="0">نمی‌خواهم</option><option value="250">می‌خواهم، ۲۵۰ هزار تومان</option></select></label>
+<label>برنامه‌ی تمرینی<select id="plan"><option value="0">نمی‌خواهم</option><option value="250">۱ جلسه، ۲۵۰ هزار تومان</option><option value="400">۲ جلسه، ۴۰۰ هزار تومان</option><option value="500">۳ جلسه، ۵۰۰ هزار تومان</option><option value="600">۴ جلسه، ۶۰۰ هزار تومان</option></select></label><div class="box" id="pay"></div>
+<label>هدف، سابقه‌ی تمرین، آسیب‌دیدگی، وسایل، حساسیت و سلیقه‌ی غذایی<textarea id="info" rows="4"></textarea></label>
+<label>عکس بدن (اختیاری؛ از روبه‌رو، پهلو و پشت با لباس ورزشی، فقط بالای ۱۸ سال)<input type="file" id="pics" accept="image/*" multiple></label>
+<button id="req">فرستادن درخواست در واتساپ</button></details>
+<small>عددها تخمینی‌اند و جای نظر پزشک را نمی‌گیرند.</small>
+</main><script>
+// ---- تنظیمات آرزو ----
+const CARD="6104337879210712";
+// name, kcal, protein, carb, fat per 100g
+const F=[["برنج پخته",130,2.7,28,.3],["نان سنگک",260,9,53,1.2],["نان لواش",290,9,59,1.3],["سینه مرغ پخته",165,31,0,3.6],["گوشت قرمز کم‌چرب پخته",215,28,0,11],["ماهی پخته",150,24,0,6],["تن ماهی (بدون روغن)",116,26,0,1],["تخم‌مرغ (هر عدد حدود ۵۰ گرم)",150,12.6,1,10.6],["سفیده تخم‌مرغ",52,11,.7,.2],["شیر کم‌چرب",46,3.4,5,1.5],["ماست کم‌چرب",60,5,7,1.6],["پنیر فتا",264,14,4,21],["عدس پخته",116,9,20,.4],["لوبیا پخته",127,9,23,.5],["قورمه‌سبزی",150,9,6,10],["قیمه",170,9,11,10],["کباب کوبیده",260,17,3,20],["سیب‌زمینی آب‌پز",87,2,20,.1],["ماکارونی با گوشت",160,7,22,5],["جو دوسر خشک",389,17,66,7],["موز",89,1.1,23,.3],["سیب",52,.3,14,.2],["خرما",280,2.5,75,.4],["سبزی و سالاد بدون سس",20,1.2,4,.2],["بادام",579,21,22,50],["گردو",654,15,14,65],["روغن",884,0,0,100],["پودر وی",400,75,10,7]];
+const $=i=>document.getElementById(i), ids=["name","sex","age","h","w","ses","goal","sup","med","other","bed","wakeT","awake","info"];
+const num=s=>parseFloat(String(s).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫\/]/,"."))||0;
+const day=new Date().toLocaleDateString("fa-IR");
+let S={};try{S=JSON.parse(localStorage.af||"{}")}catch(e){}
+if(S.day!==day){S.items=[];["other","wl","bed","wakeT","awake"].forEach(k=>delete S[k]);S.day=day}
+F.forEach((f,i)=>$("food").add(new Option(f[0],i)));
+// grams per unit, in the order of F
+const s15={"قاشق":15,"کفگیر":100},leg={"قاشق":15,"کفگیر":100,"لیوان":180},stew={"قاشق":20,"کفگیر":100},pc=n=>({"عدد":n}),kd=n=>({"کف دست":n});
+const U=[s15,kd(30),kd(10),kd(90),kd(85),kd(90),{"قاشق":20},pc(50),pc(33),{"لیوان":245,"لیتر":1030},{"قاشق":20,"لیوان":240},{"قاشق":15},leg,leg,stew,stew,{"عدد":80},pc(150),{"قاشق":15,"کفگیر":90},{"قاشق":8,"لیوان":80},pc(120),pc(150),pc(8),{"قاشق":10,"لیوان":60},{"عدد":1.2,"قاشق":10},{"عدد":5,"قاشق":8},{"قاشق":14},{"قاشق":8,"پیمانه":30}];
+function units(){$("unit").textContent="";$("unit").add(new Option("گرم",1));for(const [n,g] of Object.entries(U[$("food").value]))$("unit").add(new Option(n,g))}
+$("food").onchange=units;units();
+const sleepH=()=>{const m=id=>{const [h,n]=$(id).value.split(":");return +h*60+ +n};if(!$("bed").value||!$("wakeT").value)return 0;return Math.max(0,+(((m("wakeT")-m("bed")+1440)%1440-num($("awake").value))/60).toFixed(1))};
+ids.forEach(k=>{if(S[k]!=null)$(k).value=S[k];$(k).oninput=()=>{S[k]=$(k).value;draw()}});
+let report="";
+function draw(){
+ try{localStorage.af=JSON.stringify(S)}catch(e){}
+ $("list").textContent="";const t=[0,0,0,0];
+ $("wsum").textContent="آب امروز: "+(S.wl||0)+" لیتر (حدود "+Math.round((S.wl||0)*4)+" لیوان)";
+ S.items.forEach(([i,g,meal="",amt=""],n)=>{const f=F[i];for(let j=0;j<4;j++)t[j]+=f[j+1]*g/100;
+  const li=document.createElement("li"),b=document.createElement("button");li.textContent=(meal?meal+": ":"")+f[0]+"، "+(amt||g+" گرم");b.textContent="حذف";b.onclick=()=>{S.items.splice(n,1);draw()};li.append(b);$("list").append(li)});
+ const [kc,p,c,f]=t.map(Math.round), eaten=`خورده‌شده: ${kc} کالری\nپروتئین ${p} | کربوهیدرات ${c} | چربی ${f} گرم`;
+ const a=num($("age").value),h=num($("h").value),w=num($("w").value),s=num($("ses").value);
+ let out=eaten;
+ if(a>=10&&h>100&&w>25){
+  const bmr=10*w+6.25*h-5*a+($("sex").value=="m"?5:-161);
+  const tdee=bmr*(s<1?1.2:s<3?1.375:s<5?1.5:1.65);
+  let adj=num($("goal").value.replace("-",""))*($("goal").value<0?-1:1), warn=[];
+  const minor=a<18, low=w/(h/100)**2<18.5, med=$("med").value.trim();
+  if(adj<0&&(minor||low||med)){adj=0;warn.push("برای شرایط تو کاهش کالری محاسبه نشد؛ اول با مربی و پزشک صحبت کن.")}
+  if(med)warn.push("به خاطر شرایط پزشکی، این اعداد حتماً باید بررسی شوند.");
+  const need=Math.round(Math.max(tdee+adj,bmr)), P=Math.round(w*(adj<0?1.8:1.6)), Fa=Math.round(need*.27/9), C=Math.max(0,Math.round((need-P*4-Fa*9)/4));
+  out+=`\n\nنیاز روزانه: ${need} کالری\nپروتئین ${P} | کربوهیدرات ${C} | چربی ${Fa} گرم\nباقی‌مانده: ${need-kc} کالری`;
+  const wn=+(w*.035).toFixed(1), wt=S.wl||0, sl=sleepH(), mn=minor?8:7, mx=minor?10:9;
+  out+=`\nآب پیشنهادی: حدود ${wn} لیتر`;
+  if(wt)warn.push(wt<wn*.8?"آب کم خوردی؛ کم‌کم بیشترش کن.":wt>wn*1.6?"آب خیلی زیاد بوده؛ زیاده‌روی هم خطرناک است.":"آب امروز خوب است.");
+  if(sl)warn.push(sl<mn?`خوابت کم است؛ ${mn} تا ${mx} ساعت لازم داری.`:sl>mx?"خوابت بیشتر از حد معمول است.":"خوابت خوب است.");
+  if(warn.length)out+="\n\n"+warn.join("\n");
+ } else out+="\n\nبرای دیدن نیاز روزانه، سن و قد و وزن را وارد کن.";
+ $("res").textContent=out;
+ const d={name:$("name").value.trim(),day,kc,p,c,f};["age","h","w","ses","sup","med"].forEach(k=>d[k]=$(k).value);d.water=S.wl||0;d.sleep=sleepH();
+ report=`گزارش Arezoo Function ${day}\n${d.name}\nسن ${d.age}، قد ${d.h}، وزن ${d.w}، تمرین ${d.ses} جلسه\n${out}\nآب: ${d.water} لیتر، خواب مفید: ${d.sleep} ساعت\nمکمل: ${d.sup}\nشرایط پزشکی: ${d.med}\nغذاها: ${S.items.map(([i,g,meal="",amt=""])=>meal+" - "+F[i][0]+" "+(amt||g+" گرم")).join("، ")}\n${$("other").value}\n#AF:${JSON.stringify(d)}`;
+}
+$("add").onclick=()=>{const g=num($("gr").value);if(g>0){const u=$("unit").selectedOptions[0];S.items.push([+$("food").value,Math.round(g*u.value),$("meal").value,g+" "+u.text]);$("gr").value="";draw()}};
+function share(text,files){
+ if(!$("name").value.trim())return alert("اول نام و نام خانوادگی را بنویس.");
+ if(files&&files.length)alert("بعد از فرستادن متن، عکس‌ها را در همان چت واتساپ پیوست کن.");
+ location.href="https://wa.me/989134063992?text="+encodeURIComponent(text);
+}
+$("send").onclick=()=>share(report);
+$("req").onclick=()=>{const files=[...$("pics").files];if(files.length&&num($("age").value)<18)return alert("ارسال عکس بدن فقط برای بالای ۱۸ سال است.");if(!total())return alert("اول نوع برنامه را انتخاب کن.");const sel=i=>$(i).selectedOptions[0].text;share("درخواست برنامه (رسید واریز را هم می‌فرستم)\nغذایی: "+sel("diet")+"\nتمرینی: "+sel("plan")+"\nمبلغ: "+fa(total()*1000)+" تومان\n"+$("info").value+"\n\n"+report,files)};
+const fa=n=>n.toLocaleString("fa-IR"), total=()=>+$("diet").value+ +$("plan").value;
+function pay(){$("pay").textContent="مبلغ قابل پرداخت: "+fa(total()*1000)+" تومان\nشماره کارت:\n"+CARD.match(/.{4}/g).join("-")+"\nبه نام: زینب شجاعی\nبعد از واریز، عکس رسید را هم بفرست."}
+$("diet").onchange=$("plan").onchange=pay;pay();
+const cp=document.createElement("button");cp.textContent="کپی شماره کارت";cp.onclick=async()=>{try{await navigator.clipboard.writeText(CARD);cp.textContent="کپی شد"}catch(e){prompt("شماره کارت:",CARD)}};$("pay").after(cp);
+$("ai").href=$("fi").href="data:image/png;base64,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";
+draw();
+</script></body></html>
